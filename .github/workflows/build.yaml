@@ -29,7 +29,7 @@ on:
         type: choice
         default: 'off'
         options:
-          - off
+          - 'off'
           - instrument
           - use
       extra_opt:
