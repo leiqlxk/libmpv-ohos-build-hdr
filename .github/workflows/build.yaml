@@ -52,7 +52,10 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt install -y gperf
+          # 毕昇 ld.lld 动态依赖 libxml2.so.2；ubuntu-latest 镜像默认已不带，补装以修复 linker 检测失败。
+          sudo apt install -y gperf libxml2
+          # 让宿主机的毕昇 ld.lld 能找到 x86_64 的 libxml2.so.2，避免误加载交叉编译的 ARM64 版本。
+          echo "LD_LIBRARY_PATH=/usr/lib/x86_64-linux-gnu:${LD_LIBRARY_PATH:-}" >> $GITHUB_ENV
           pip3 install meson
         shell: bash
 
