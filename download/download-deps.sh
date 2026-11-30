@@ -143,7 +143,7 @@ fi
 # mpv
 if [ ! -d mpv ]; then
   echo "Downloading mpv..."
-  git -c advice.detachedHead=false clone -q --depth 1 -b "${MPV_REF:-$V_MPV}" "${MPV_REPO:-https://github.com/p1nbored/mpv.git}" mpv > /dev/null
+  git -c advice.detachedHead=false clone -q --depth 1 -b "${MPV_REF:-$V_MPV}" "${MPV_REPO:-https://github.com/leiqlxk/mpv.git}" mpv > /dev/null
 else
   echo "mpv already exists, skipping."
 fi
